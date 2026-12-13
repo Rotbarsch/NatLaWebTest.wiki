@@ -2,7 +2,10 @@
 - [Namespace: NatLaWebTest.Bindings](#namespace-natlawebtestbindings)
   - [Class: BrowserBindings](#class-browserbindings)
   - [Class: ElementInteractionBindings](#class-elementinteractionbindings)
+  - [Class: ElementStateBindings](#class-elementstatebindings)
   - [Class: HtmlElementAssertionsBindings](#class-htmlelementassertionsbindings)
+  - [Class: JavaScriptBindings](#class-javascriptbindings)
+  - [Class: KeyboardBindings](#class-keyboardbindings)
   - [Class: PlaywrightConfigurationBindings](#class-playwrightconfigurationbindings)
 
 <a id="namespace-natlawebtestbindings"></a>
@@ -27,7 +30,52 @@ Step bindings for interacting with HTML elements.
 
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
+| ClearElement | When the element '(.\*)' is cleared | When step: Clears the value of the specified element.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | ClickElement | When the element '(.\*)' is '(.\*)' | When step: Clicks the specified element using an action written as optional modifier keys, an optional<br>                mouse button, and either CLICKED or DOUBLE CLICKED. Modifiers are ALT, SHIFT, and CTRL; the button is<br>                LEFT, MIDDLE, or RIGHT and defaults to LEFT when omitted. For example: ALT + SHIFT + RIGHT DOUBLE CLICKED.<br>                Syntax is case-insensitive.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*click*: The mouse button, modifiers, and click type to use. |
+| EnterValue | When the value '(.\*)' is entered into the element '(.\*)' | When step: Enters the specified value into the specified element.<br>*value*: The value to enter.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
+| EnterValueMultiline | When the following value is entered into the element '(.\*)': | When step: Enters a multiline value into the specified element.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*value*: The multiline value to enter. |
+| SelectFile | When the file '(.\*)' is selected in element '(.\*)' | When step: Selects the specified file in the specified file input element.<br>*fileName*: The file path to select.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
+| SelectFiles | When the following files are selected in element '(.\*)' | When step: Selects the files listed in the data table in the specified file input element.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*fileNames*: The data table containing file paths in a "File Name" column. |
+| SelectItem | When the item '(.\*)' is selected in element '(.\*)' | When step: Selects the specified item in the specified select element.<br>*itemName*: The item value or label to select.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
+| SetElementCheckState | When the element '(.\*)' is (checked\\|unchecked\\|indeterminate) | When step: Sets the specified checkable element to checked, unchecked, or indeterminate.<br>*elementName*: The CSS or Playwright locator selector for the element.<br>*checkBoxState*: The checkbox state to apply. |
+
+
+<a id="class-natlawebtestbindingsactionselementstatebindings"></a>
+## Class: NatLaWebTest.Bindings.Actions.ElementStateBindings
+
+Step bindings for retrieving HTML element state and storing it in scenario variables.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| GetAttributeValue | When the value of attribute '(.\*)' of element '(.\*)' is stored in variable '(.\*)' | When step: Stores an attribute value of the specified element in a scenario variable.<br>*attributeName*: The name of the attribute to read.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*variableName*: The target scenario variable name. |
+| GetClassValue | When the classes of element '(.\*)' are stored in variable '(.\*)' | When step: Stores the class attribute of the specified element in a scenario variable.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*variableName*: The target scenario variable name. |
+| GetCssValue | When the value of CSS rule '(.\*)' of element '(.\*)' is stored in variable '(.\*)' | When step: Stores the computed CSS value of the specified element in a scenario variable.<br>*cssRule*: The CSS property name to read.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*variableName*: The target scenario variable name. |
+| GetInnerHtml | When the inner HTML of element '(.\*)' is stored in variable '(.\*)' | When step: Stores the inner HTML of the specified element in a scenario variable.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*variableName*: The target scenario variable name. |
+| GetInnerText | When the inner text of element '(.\*)' is stored in variable '(.\*)' | When step: Stores the inner text of the specified element in a scenario variable.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*variableName*: The target scenario variable name. |
+| GetInputValue | When the value of input element '(.\*)' is stored in variable '(.\*)' | When step: Stores the current input value of the specified element in a scenario variable.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*variableName*: The target scenario variable name. |
+
+
+<a id="class-natlawebtestbindingsactionsjavascriptbindings"></a>
+## Class: NatLaWebTest.Bindings.Actions.JavaScriptBindings
+
+Step bindings for executing JavaScript in the current browser page.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| ExecuteJavaScript | When the following JavaScript is executed: | When step: Executes the specified JavaScript code in the context of the current page.<br>*script*: The JavaScript code to execute. |
+
+
+<a id="class-natlawebtestbindingsactionskeyboardbindings"></a>
+## Class: NatLaWebTest.Bindings.Actions.KeyboardBindings
+
+Step bindings for typing text and pressing keys through the keyboard.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| SendKey | When the '(.\*)' key is pressed on the keyboard | When step: Presses the specified key or key combination through the keyboard.<br>*key*: The Playwright key name or key combination, such as Enter or Control+A. |
+| SendKey | When the '(.\*)' keys are pressed on the keyboard | When step: Presses the specified key or key combination through the keyboard.<br>*key*: The Playwright key name or key combination, such as Enter or Control+A. |
+| SendTypedKeyboardInput | When the '(.\*)' is typed via keyboard: | When step: Types the specified text or multiline text through the keyboard.<br>*input*: The text to type. |
+| SendTypedKeyboardInput | When the following is typed via keyboard: | When step: Types the specified text or multiline text through the keyboard.<br>*input*: The text to type. |
 
 
 <a id="class-natlawebtestbindingsassertionshtmlelementassertionsbindings"></a>
