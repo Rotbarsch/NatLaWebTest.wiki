@@ -1,6 +1,8 @@
 ## Table of Contents
 - [Namespace: NatLaWebTest.Bindings](#namespace-natlawebtestbindings)
   - [Class: BrowserBindings](#class-browserbindings)
+  - [Class: BrowserDialogAssertionsBindings](#class-browserdialogassertionsbindings)
+  - [Class: BrowserDialogBindings](#class-browserdialogbindings)
   - [Class: ElementInteractionBindings](#class-elementinteractionbindings)
   - [Class: ElementStateBindings](#class-elementstatebindings)
   - [Class: HtmlElementAssertionsBindings](#class-htmlelementassertionsbindings)
@@ -21,6 +23,21 @@ Step bindings for navigating and interacting with the current browser page.
 | NavigateToUrl | When the browser navigates to '(.\*)' | When step: Navigates the current page to the specified URL.<br>*url*: The URL to navigate to. |
 | StoreCurrentTitle | When the title of the current page is stored in variable '(.\*)' | When step: Stores the title of the current page in the specified variable.<br>*variableName*: The name of the variable that receives the current page title. |
 | StoreCurrentUrl | When the URL of the current page is stored in variable '(.\*)' | When step: Stores the URL of the current page in a variable.<br>*variableName*: The target variable name. |
+| SwitchToPageByIndex | When the browser switches to page at index (.\*) | When step: Switches to the open page at the specified zero-based index.<br>*index*: The zero-based index of the page to select. |
+| SwitchToPageByTitle | When the browser switches to page with title '(.\*)' | When step: Switches to the open page with the specified title.<br>*title*: The exact title of the page to select. |
+
+
+<a id="class-natlawebtestbindingsactionsbrowserdialogbindings"></a>
+## Class: NatLaWebTest.Bindings.Actions.BrowserDialogBindings
+
+Step bindings for accepting, dismissing, and inspecting browser dialogs.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| AcceptBrowserDialog | When the browser dialog is accepted | Accepts the currently open browser dialog. |
+| AcceptBrowserDialogWithInput | When the browser dialog is accepted with input '(.\*)' | Accepts the currently open prompt dialog with the specified input.<br>*input*: The value to submit to the prompt. |
+| DismissBrowserDialog | When the browser dialog is dismissed | Dismisses the currently open browser dialog. |
+| StoreBrowserDialogMessage | When the message of the browser dialog is stored in variable '(.\*)' | Stores the currently open dialog's message in a scenario variable.<br>*variableName*: The target scenario variable name. |
 
 
 <a id="class-natlawebtestbindingsactionselementinteractionbindings"></a>
@@ -34,9 +51,12 @@ Step bindings for interacting with HTML elements.
 | ClickElement | When the element '(.\*)' is '(.\*)' | When step: Clicks the specified element using an action written as optional modifier keys, an optional<br>                mouse button, and either CLICKED or DOUBLE CLICKED. Modifiers are ALT, SHIFT, and CTRL; the button is<br>                LEFT, MIDDLE, or RIGHT and defaults to LEFT when omitted. For example: ALT + SHIFT + RIGHT DOUBLE CLICKED.<br>                Syntax is case-insensitive.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*click*: The mouse button, modifiers, and click type to use. |
 | EnterValue | When the value '(.\*)' is entered into the element '(.\*)' | When step: Enters the specified value into the specified element.<br>*value*: The value to enter.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | EnterValueMultiline | When the following value is entered into the element '(.\*)': | When step: Enters a multiline value into the specified element.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*value*: The multiline value to enter. |
+| HoverElement | When the element '(.\*)' is hovered on for '(.\*)' seconds | When step: Hovers over the specified element for the specified duration.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*seconds*: The number of seconds to keep the pointer over the element. |
+| HoverElement | When the element '(.\*)' is hovered on | When step: Hovers over the specified element for one second.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | SelectFile | When the file '(.\*)' is selected in element '(.\*)' | When step: Selects the specified file in the specified file input element.<br>*fileName*: The file path to select.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | SelectFiles | When the following files are selected in element '(.\*)' | When step: Selects the files listed in the data table in the specified file input element.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*fileNames*: The data table containing file paths in a "File Name" column. |
 | SelectItem | When the item '(.\*)' is selected in element '(.\*)' | When step: Selects the specified item in the specified select element.<br>*itemName*: The item value or label to select.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
+| SelectItems | When the following items are selected in element '(.\*)' | When step: Selects the specified item in the specified select element.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*items*: The data table containing item values or labels in an "Item Name" column. |
 | SetElementCheckState | When the element '(.\*)' is (checked\\|unchecked\\|indeterminate) | When step: Sets the specified checkable element to checked, unchecked, or indeterminate.<br>*elementName*: The CSS or Playwright locator selector for the element.<br>*checkBoxState*: The checkbox state to apply. |
 
 
@@ -76,6 +96,18 @@ Step bindings for typing text and pressing keys through the keyboard.
 | SendKey | When the '(.\*)' keys are pressed on the keyboard | When step: Presses the specified key or key combination through the keyboard.<br>*key*: The Playwright key name or key combination, such as Enter or Control+A. |
 | SendTypedKeyboardInput | When the '(.\*)' is typed via keyboard: | When step: Types the specified text or multiline text through the keyboard.<br>*input*: The text to type. |
 | SendTypedKeyboardInput | When the following is typed via keyboard: | When step: Types the specified text or multiline text through the keyboard.<br>*input*: The text to type. |
+
+
+<a id="class-natlawebtestbindingsassertionsbrowserdialogassertionsbindings"></a>
+## Class: NatLaWebTest.Bindings.Assertions.BrowserDialogAssertionsBindings
+
+Assertion bindings for browser dialog presence and type.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| AssertBrowserDialogOpened | Then a browser dialog opened | Asserts that a browser dialog opens, waiting briefly for the dialog event. |
+| AssertBrowserDialogType | Then the browser dialog is of type '(.\*)' | Asserts the type of the currently open browser dialog.<br>*dialogType*: The expected dialog type. |
+| AssertNoBrowserDialogOpened | Then no browser dialog opened | Asserts that no browser dialog is currently open. |
 
 
 <a id="class-natlawebtestbindingsassertionshtmlelementassertionsbindings"></a>
