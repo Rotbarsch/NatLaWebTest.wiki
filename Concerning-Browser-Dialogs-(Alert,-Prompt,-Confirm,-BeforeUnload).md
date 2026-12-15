@@ -30,8 +30,6 @@ When a prompt dialog appears, accept it with the following text:
 	"""
 ```
 
-There is no corresponding text-input step for dismissing a prompt.
-
 ## Storing the dialog message
 
 Each dialog type can also store the dialog's message in a scenario variable while accepting or dismissing it. Replace `<type>` with `alert`, `confirm`, `prompt`, or `beforeunload` and choose `accept` or `dismiss`:
