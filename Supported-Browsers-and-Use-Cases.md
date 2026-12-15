@@ -6,7 +6,7 @@
 |LaunchBundled|yes|yes|yes|
 |LaunchInstalled|yes|no|yes*|
 
-* no guarantee that all features work with installed browsers; use the Playwright-bundled browser for best compatibility.
+\* no guarantee that all features work with installed browsers; use the Playwright-bundled browser for best compatibility.
 
 Since NatLaWebTest is based on Playwright, refer to [Playwrights documentation on supported browsers](https://playwright.dev/docs/browsers) for more details not explicitly covered here.
 
