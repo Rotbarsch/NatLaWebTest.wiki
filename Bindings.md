@@ -2,6 +2,8 @@
 - [Namespace: NatLaWebTest.Bindings](#namespace-natlawebtestbindings)
   - [Class: BrowserBindings](#class-browserbindings)
   - [Class: BrowserDialogBindings](#class-browserdialogbindings)
+  - [Class: DownloadAssertionsBindings](#class-downloadassertionsbindings)
+  - [Class: DownloadBindings](#class-downloadbindings)
   - [Class: ElementInteractionBindings](#class-elementinteractionbindings)
   - [Class: ElementStateBindings](#class-elementstatebindings)
   - [Class: HtmlElementAssertionsBindings](#class-htmlelementassertionsbindings)
@@ -21,6 +23,8 @@ Step bindings for navigating and interacting with the current browser page.
 | MethodName | BindingValue | Comments |
 |------------|--------------|----------|
 | CloseCurrentPage | When the browser closes the current page | When step: Closes the current page and switches to another open page. |
+| NavigateToNextHistoryEntry | When the next history entry is navigated to | When step: Navigates the browser to the next entry in its history. |
+| NavigateToPreviousHistoryEntry | When the previous history entry is navigated to | When step: Navigates the browser to the previous entry in its history. |
 | NavigateToUrl | When the browser navigates to '(.\*)' | When step: Navigates the current page to the specified URL.<br>*url*: The URL to navigate to. |
 | ReloadCurrentPage | When the browser reloads the current page | When step: Reloads the current page. |
 | RevokePermissions | When all permissions are revoked | When step: Revokes all browser permissions. |
@@ -29,6 +33,8 @@ Step bindings for navigating and interacting with the current browser page.
 | SetViewPort | When the viewport of the current page is set to a width of '(.\*)' pixels and height of '(.\*)' pixels | When step: Sets the current page viewport to the specified dimensions.<br>*width*: The viewport width in pixels.<br>*height*: The viewport height in pixels. |
 | StoreCurrentTitle | When the title of the current page is stored in variable '(.\*)' | When step: Stores the title of the current page in the specified variable.<br>*variableName*: The name of the variable that receives the current page title. |
 | StoreCurrentUrl | When the URL of the current page is stored in variable '(.\*)' | When step: Stores the URL of the current page in a variable.<br>*variableName*: The target variable name. |
+| SwitchToFrame | When the context switches to iframe '(.\*)' | Identifies the iframe by the provided locator and sets it as the active frame of the current page.<br>            All following element locator operations will happen on this iframe.<br>*frameLocator*: |
+| SwitchToMainFrame | When the context switches to the main frame | Ensures the currently focused iframe (if any) is un-focused and all following element locator<br>            operations happen on the main frame of the current page. |
 | SwitchToPageByIndex | When the browser switches to page at index (.\*) | When step: Switches to the open page at the specified zero-based index.<br>*index*: The zero-based index of the page to select. |
 | SwitchToPageByTitle | When the browser switches to page with title '(.\*)' | When step: Switches to the open page with the specified title.<br>*title*: The exact title of the page to select. |
 
@@ -60,6 +66,17 @@ Step bindings for configuring accept or dismiss behavior for browser dialogs.
 | DismissConfirmBrowserDialogWithStoredMessage | When a confirm dialog appears, store its message in variable '(.\*)' and dismiss it | When step: Stores the next confirm dialog message and dismisses the dialog.<br>*variableName*: The target scenario variable name. |
 | DismissPromptBrowserDialog | When a prompt dialog appears, dismiss it | When step: Configures the next prompt dialog to be dismissed. |
 | DismissPromptBrowserDialogWithStoredMessage | When a prompt dialog appears, store its message in variable '(.\*)' and dismiss it | When step: Stores the next prompt dialog message and dismisses the dialog.<br>*variableName*: The target scenario variable name. |
+
+
+<a id="class-natlawebtestbindingsactionsdownloadbindings"></a>
+## Class: NatLaWebTest.Bindings.Actions.DownloadBindings
+
+Provides binding steps for canceling or saving browser downloads.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| CancelDownload | When the download of file '(.\*)' is canceled | When step: Cancels the download of the specified file name.<br>*fileName*: The file name of the download to cancel. |
+| SaveDownload | When the download of file '(.\*)' is saved to '(.\*)' | When step: Waits for download of provided filename to finish and saves the file to the target path.<br>*fileName*: The file name of the download to save.<br>*targetPath*: The target path where the download should be saved. |
 
 
 <a id="class-natlawebtestbindingsactionselementinteractionbindings"></a>
@@ -145,6 +162,16 @@ Step bindings for scrolling the current page and reading its dimensions and scro
 | StoreVerticalScrollPosition | When the vertical scroll position of the current page is stored in variable '(.\*)' | When step: Stores the current vertical scroll offset in a scenario variable.<br>*variableName*: The target scenario variable name. |
 
 
+<a id="class-natlawebtestbindingsassertionsdownloadassertionsbindings"></a>
+## Class: NatLaWebTest.Bindings.Assertions.DownloadAssertionsBindings
+
+Provides step definitions for assertions about initiated file downloads.
+
+| MethodName | BindingValue | Comments |
+|------------|--------------|----------|
+| AssertDownloadExists | Then download of file '(.\*)' started | Checks whether the current page has initiated a download with the specified file name.<br>*fileName*: The suggested file name of the download. |
+
+
 <a id="class-natlawebtestbindingsassertionshtmlelementassertionsbindings"></a>
 ## Class: NatLaWebTest.Bindings.Assertions.HtmlElementAssertionsBindings
 
@@ -164,8 +191,10 @@ Step bindings for asserting the presence and state of HTML elements on the curre
 | AssertElementHasInnerText | Then the element '(.\*)' has the following inner text: | Then step: Asserts that an element matching the specified selector has the specified inner text.<br>*elementSelector*: The CSS or Playwright locator selector for the element.<br>*innerText*: The expected inner text. |
 | AssertElementIsChecked | Then the element '(.\*)' is checked | Then step: Asserts that an element matching the specified CSS or Playwright locator selector is checked.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | AssertElementIsEnabled | Then the element '(.\*)' is enabled | Then step: Asserts that an element matching the specified CSS or Playwright locator selector is enabled.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
+| AssertElementIsFocused | Then the element '(.\*)' is focused | Then step: Asserts that an element matching the specified selector is currently focused.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | AssertElementIsNotChecked | Then the element '(.\*)' is not checked | Then step: Asserts that an element matching the specified CSS or Playwright locator selector is not checked.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | AssertElementIsNotEnabled | Then the element '(.\*)' is not enabled | Then step: Asserts that an element matching the specified CSS or Playwright locator selector is not enabled.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
+| AssertElementIsNotFocused | Then the element '(.\*)' is not focused | Then step: Asserts that an element matching the specified selector is not currently focused.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | AssertElementIsNotVisible | Then the element '(.\*)' is not visible | Then step: Asserts that an element matching the specified CSS or Playwright locator selector is not visible.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 | AssertElementIsVisible | Then the element '(.\*)' is visible | Then step: Asserts that an element matching the specified CSS or Playwright locator selector is visible.<br>*elementSelector*: The CSS or Playwright locator selector for the element. |
 
