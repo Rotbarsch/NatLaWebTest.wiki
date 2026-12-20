@@ -1,6 +1,6 @@
 # TestReport
 
-NatLaWebTest can generate HTML reports from Reqnroll feature and scenario runs. The report hooks collect feature, scenario, and step details, then write the configured report file(s) after the test run finishes.
+NatLaWebTest can generate reports from Reqnroll feature and scenario runs. The report hooks collect feature, scenario, and step details, then write the configured report file(s) after the test run finishes.
 
 ## Configuration
 
